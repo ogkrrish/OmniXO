@@ -1,3 +1,4 @@
+/* automatic padding adjustments*/
 *,
 *::after,
 *::before {
@@ -8,10 +9,13 @@ body {
 	margin: 0;
 }
 
+/* sacred varibales */
 :root {
 	--cell-size: 100px;
 	--mark-size: calc(var(--cell-size) * 0.9);
 }
+
+/* actual board, which is centered omg */
 .board {
 	width: 100vw;
 	height: 100vh;
@@ -22,6 +26,7 @@ body {
 	grid-template-columns: repeat(3, auto);
 }
 
+/* individual square cells */
 .cell {
 	width: var(--cell-size);
 	height: var(--cell-size);
@@ -107,4 +112,5 @@ body {
       height: calc(var(--mark-size) * 0.7);
       background-color: white;
 }
+
 
