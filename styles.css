@@ -117,14 +117,14 @@ body {
       position: absolute;
       width: calc(var(--mark-size)*0.15);
       height: var(--mark-size);
-      background-color: rgb(108, 109, 108);
+      background-color: rgb(108, 108, 108);
 }
 
 .board.x .cell:not(.x):not(.circle):hover::before {
       transform: rotate(45deg);
 }
 
-.board.x .cell:not(.x):not(.circle):hover::afterr{
+.board.x .cell:not(.x):not(.circle):hover::after{
       transform: rotate(-45deg);
 }
 
@@ -140,7 +140,7 @@ body {
 .board.circle .cell:not(.x):not(.circle):hover::before {
       width: var(--mark-size);
       height: var(--mark-size);
-      background-color: rgb(108, 109, 108);
+      background-color: rgb(108, 108, 108);
 }
 
 .board.circle .cell:not(.x):not(.circle):hover::after {
