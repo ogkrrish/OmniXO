@@ -18,7 +18,7 @@ body {
 /* actual board, which is centered omg */
 .board {
 	width: 100vw;
-	height: 100vh;
+	height: 100dvh;
 	display: grid;
 	justify-content: center;
 	align-content: center;
@@ -30,7 +30,6 @@ body {
 .cell {
 	width: var(--cell-size);
 	height: var(--cell-size);
-	/* background-color: black; */
 	border: 3px solid black;
       display: flex;
       justify-content: center;
@@ -95,8 +94,6 @@ body {
 .cell.circle::after {
       content: '';
       position: absolute;
-      /* width: var(--mark-size);
-      height: var(--mark-size); */
       border-radius: 50%;
       background-color: black;
 }
@@ -112,5 +109,3 @@ body {
       height: calc(var(--mark-size) * 0.7);
       background-color: white;
 }
-
-
