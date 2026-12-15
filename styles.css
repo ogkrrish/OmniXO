@@ -111,8 +111,6 @@ body {
 
 /* hover effects for X */
 
-.cell.x::before,
-.cell.x::after,
 .board.x .cell:not(.x):not(.circle):hover::before,
 .board.x .cell:not(.x):not(.circle):hover::after {
       content: '';
@@ -122,20 +120,16 @@ body {
       background-color: rgb(108, 109, 108);
 }
 
-.cell.x::before,
 .board.x .cell:not(.x):not(.circle):hover::before {
       transform: rotate(45deg);
 }
 
-.cell.x::after,
 .board.x .cell:not(.x):not(.circle):hover::afterr{
       transform: rotate(-45deg);
 }
 
 /* hover effects for O */
 
-.cell.circle::before,
-.cell.circle::after,
 .board.circle .cell:not(.x):not(.circle):hover::before,
 .board.circle .cell:not(.x):not(.circle):hover::after{
       content: '';
@@ -143,14 +137,12 @@ body {
       border-radius: 50%;
 }
 
-.cell.circle::before,
 .board.circle .cell:not(.x):not(.circle):hover::before {
       width: var(--mark-size);
       height: var(--mark-size);
       background-color: rgb(108, 109, 108);
 }
 
-.cell.circle::after,
 .board.circle .cell:not(.x):not(.circle):hover::after {
       width: calc(var(--mark-size)*0.7);
       height: calc(var(--mark-size) * 0.7);
