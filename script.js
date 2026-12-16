@@ -142,4 +142,6 @@ function endGame(draw) {
 		winningMessageElement.classList.add("show");
 	}, 1000);
 	gameOver = true;
+      board.classList.remove(x_class);
+      board.classList.remove(circle_class);
 }
