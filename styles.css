@@ -92,26 +92,27 @@ body {
 }
 
 @keyframes drawXBefore {
-      from {
-            transform: rotate(45deg) scaleY(0);
-      }
-      to{
-            transform: rotate(45deg) scaleY(1);
-      }
+	from {
+		transform: rotate(45deg) scaleY(0);
+	}
+	to {
+		transform: rotate(45deg) scaleY(1);
+	}
 }
 
 .cell.x::after {
-	animation-name: drawXAfter;   
+	animation-name: drawXAfter;
 	transform: rotate(-45deg);
 }
 @keyframes drawXAfter {
-      from {
-            transform: rotate(-45deg) scaleY(0);
-      }
-      to{
-            transform: rotate(-45deg) scaleY(1);
-      }
+	from {
+		transform: rotate(-45deg) scaleY(0);
+	}
+	to {
+		transform: rotate(-45deg) scaleY(1);
+	}
 }
+
 /* created O */
 
 .cell.circle::before,
@@ -119,6 +120,15 @@ body {
 	content: "";
 	position: absolute;
 	border-radius: 50%;
+      animation: drawCircle 0.2s ease-out both;
+}
+@keyframes drawCircle {
+      from {
+            transform: scale(0);
+      }
+      to {
+            transform: scale(1);
+      }
 }
 
 .cell.circle::before {
