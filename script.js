@@ -4,6 +4,7 @@ const circle_class = "circle";
 let circleTurn = false;
 let circleStarter = false;
 const board = document.getElementById("board");
+const restartButton = document.getElementById('restartButton');
 const winningMessageTextElement = document.querySelector("[data-winning-message-text]");
 const winningMessageElement = document.getElementById("winning-message");
 const winningCombinations = [
@@ -73,8 +74,6 @@ function startGame() {
 }
 
 // restart logic
-const restartButton = document.getElementById("restartButton");
-
 restartButton.addEventListener("click", () => {
 	circleStarter = !circleStarter;
 	startGame();
