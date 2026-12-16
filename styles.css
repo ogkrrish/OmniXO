@@ -10,6 +10,11 @@ body {
       background-color: beige;
 }
 
+header {
+      text-align: center;
+      margin-bottom: 20px;
+}
+
 /* sacred variables */
 :root {
 	--cell-size: 100px;
@@ -23,15 +28,43 @@ body {
 	min-height: 100dvh;
 	display: grid;
 	justify-content: center;
+      justify-items: center;
 	align-content: center;
 	align-items: center;
 }
+
 
 /* generates the 3*3 skeleton for cells*/
 .grid {
       position: relative;
       display: grid;
 	grid-template-columns: repeat(3, auto);
+}
+
+/* my title  */
+.title{
+      margin: 0;
+      font-size: clamp(2.5rem, 6vw, 3.5rem);
+      letter-spacing: 2px;
+      color: orange;
+}
+
+/* the smaller title, its sidekick */
+.subtitle{
+      margin: 4px 0 0;
+      font-size: 1 rem;
+      color: #5c574f
+}
+
+/* another mode cum title  */
+.version{
+      margin-bottom: 14px;
+      padding: 4px 12px;
+      font-size: 0.8 rem;
+      border-radius: 999px;
+      font-weight: bold;
+      background-color: aqua;
+      border: 1px solid #c9bfa3;
 }
 
 /* individual square cells */
