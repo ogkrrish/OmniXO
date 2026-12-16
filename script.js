@@ -72,16 +72,16 @@ function setBoardHover() {
 
 // initializes the board for new match
 function startGame() {
+      gameOver = false;
 	winningMessageElement.classList.remove("show");
 	circleTurn = circleStarter;
 	cellElements.forEach((cell) => {
 		cell.classList.remove(x_class);
 		cell.classList.remove(circle_class);
-		cell.addEventListener("click", handleClick, { once: true });
 		cell.classList.remove("winning");
+		cell.addEventListener("click", handleClick, { once: true });
 	});
 	setBoardHover();
-	gameOver = false;
 }
 
 // restart logic
