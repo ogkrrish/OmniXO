@@ -5,7 +5,7 @@ let circleTurn = false;
 let circleStarter = false;
 const board = document.getElementById("board");
 const winningMessageTextElement = document.querySelector("[data-winning-message-text]");
-const winningMessageElement = document.getElementById('winning-message');
+const winningMessageElement = document.getElementById("winning-message");
 const winningCombinations = [
 	[0, 1, 2],
 	[3, 4, 5],
@@ -27,12 +27,17 @@ startGame();
 function handleClick(e) {
 	const cell = e.target;
 	const currentClass = circleTurn ? circle_class : x_class;
+
 	placeMark(cell, currentClass);
+
 	if (checkWin(currentClass)) {
-            endGame(false);
-      };
-	swapTurns();
-	setBoardHover();
+		endGame(false);
+	} else if (isDraw()) {
+		endGame(true);
+	} else {
+		swapTurns();
+		setBoardHover();
+	}
 }
 
 // placement logic
@@ -84,11 +89,20 @@ function checkWin(currentClass) {
 	});
 }
 
+// draw (tie) logic
+function isDraw() {
+	return [...cellElements].every((cell) => {
+		return cell.classList.contains(x_class) || cell.classList.contains(circle_class);
+	});
+}
+
 // termination of game
 function endGame(draw) {
+	console.log("endGame called:", draw);
 	if (draw) {
+		winningMessageTextElement.innerHTML = "<strong>Draw!</strong>";
 	} else {
 		winningMessageTextElement.innerHTML = `<strong>${circleTurn ? "O's" : "X's"}</strong> Wins!`;
 	}
-      winningMessageElement.classList.add('show');
+	winningMessageElement.classList.add("show");
 }
