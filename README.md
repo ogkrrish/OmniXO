@@ -90,7 +90,7 @@ i have used AI in this project to help me with debugging and fixing logics that 
 
 i have also used AI to learn about CSS animations in this project, strike-thru animations specifically.
 
-rest of the entire animations, UI, skeleton, text, README and logic is entirely handwritten, except the strikethru animation, it was screwing my brain (i took AI help in it).
+rest of the entire animations, UI, skeleton, text, README and logic is entirely handwritten, except the strikethru animation, it was screwing my brain (i took <a href= "https://www.youtube.com/watch?v=NLZnWWIw58w">YT</a> and AI help in it).
 <br><br>
 
 --- 
@@ -102,3 +102,6 @@ Krish Rupawat
 umm, is that me? (. ❛ ᴗ ❛.)
 
 ---
+
+> PS: resource for animations: https://www.w3schools.com/css/css3_animations.asp
+ https://www.youtube.com/watch?v=NLZnWWIw58w
