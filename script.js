@@ -123,9 +123,9 @@ function isDraw() {
 // animates the strikeThru
 function drawWinningLine(index) {
 	const style = winningLineStyles[index];
-	winningStrikethru.style.top = style.top;
-	winningStrikethru.style.left = style.left;
-	winningStrikethru.style.width = style.width;
+	winningStrikeThru.style.top = style.top;
+	winningStrikeThru.style.left = style.left;
+	winningStrikeThru.style.width = style.width;
 
       winningStrikeThru.style.setProperty("--angle", style.angle);
       winningStrikeThru.classList.add("show");
@@ -140,6 +140,6 @@ function endGame(draw) {
 	}
 	setTimeout(() => {
 		winningMessageElement.classList.add("show");
-	}, 500);
+	}, 1000);
 	gameOver = true;
 }
