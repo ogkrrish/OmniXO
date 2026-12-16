@@ -12,11 +12,6 @@ const cellElements = document.querySelectorAll('[data-cell]')
 // initialize board and hovering logic
 startGame();
 
-// looping thru cells
-cellElements.forEach(cell => {
-      cell.addEventListener('click', handleClick, {once: true})
-})
-
 // main logic body
 function handleClick(e){
       const cell =  e.target;
@@ -58,3 +53,11 @@ function startGame(){
       })
       setBoardHover();
 }
+
+// restart logic
+const restartButton = document.getElementById('restartButton');
+
+restartButton.addEventListener('click', () => {
+      circleStarter = !circleStarter;
+      startGame();
+});
