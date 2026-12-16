@@ -41,7 +41,7 @@ alternates who goes first every round so nobody will complain about "first prive
 highlights and animates the winning cells in green and shoots a red line right through rows, columns, or diagonals.
 <details>
 <summary></summary>
-this bloody strikeThru and its animation made my brain fry, so please enjoy it and praise me ;\)
+this bloody strikeThru and its animation made my brain fry, so please enjoy it and praise me ;)
 <br><br>
 </details>
 
