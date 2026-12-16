@@ -29,7 +29,7 @@ the 3 OGs of web:
 it has crazyy features which i really worked hard on:
 
 - animated X & O:  
-<sub>they draw themselves instead of awkwardly teleporting onto the board</sub>
+they draw themselves instead of awkwardly teleporting onto the board
 
 -   hover previews:  
 it shows a ghost mark to let you know what move you make
