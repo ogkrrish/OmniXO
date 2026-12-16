@@ -53,6 +53,37 @@ beige colored bg, so your eyes don't hurt when you keep playing.
 
 <br>
 
+---
+# Installation Guide:
+if you want to play locally:
+*Step 1:** clone this repo
+
+```
+git clone https://github.com/ogkrrish/OmniXO.git
+```
+
+**Step 2:** navigate to it
+
+```
+cd OmniXO
+```
+
+**Step 3:** open **index.html**.
+
+**Step 4:** that's it. you've done it. **Harvard is waiting for yaa.**
+<br><br>
+
+---
+# stuff i'll add later updates:
+1. turn indicator
+2. scoreboard for friendly matches
+3. player names and tournaments  
+4. **ANOTHER MODES:  
+like 1v1 online, 1vBot, 4x4, 5x5 and the *ULTIMATE Tic-Tac-Toe***
+5. themes and dark mode
+6. and much more
+<br><br>
+
 --- 
 # Author:
 Krish Rupawat  
