@@ -54,9 +54,9 @@ beige colored bg, so your eyes don't hurt when you keep playing.
 <br>
 
 ---
-# Installation Guide:
-if you want to play locally:
-*Step 1:** clone this repo
+# Installation Guide:  
+if you want to play locally:  
+**Step 1:** clone this repo
 
 ```
 git clone https://github.com/ogkrrish/OmniXO.git
