@@ -230,13 +230,13 @@ body {
       top: 50%;
       width: 80%;
       height: 5px;
-      background-color: orange;
+      background-color: red;
       border-radius: 5px;
 
       transform: scaleX(0);
       transform-origin: left;
 }
-.cell-winning .winning-strikethru{
+.cell.winning .winning-strikethru{
     animation  : strikeThru 0.4s ease-out forwards;
 }     
 @keyframes strikeThru {
