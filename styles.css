@@ -9,7 +9,7 @@ body {
 	margin: 0;
 }
 
-/* sacred varibales */
+/* sacred variables */
 :root {
 	--cell-size: 100px;
 	--mark-size: calc(var(--cell-size) * 0.9);
