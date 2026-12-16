@@ -1,3 +1,64 @@
-a website where you can almost all versions of tic-tac-toe.
+# OmniXO
 
-ill update this later.
+<center>
+a website where you can almost all versions of tic-tac-toe.
+<br>
+(however, it currently only has 3x3 classic version)
+</center>
+<h2>
+check it out: <a href="https://ogkrrish.github.io/OmniXO/">here</a>
+<br><br>
+</h2>
+
+# Preview:
+| 1. Play | 2. Win | 3. Restart |
+| :---: | :---: | :---: |
+| ![Start](images/img1.png) | ![Mid-Game](images/img2.png) | ![Win](images/img3.png) |
+<br>
+
+# Languages used:
+
+the 3 OGs of web:
+- HTML
+- CSS
+- JavaScript
+<br><br>
+
+---
+# Features:
+it has crazyy features which i really worked hard on:
+
+- animated X & O:  
+<sub>they draw themselves instead of awkwardly teleporting onto the board</sub>
+
+-   hover previews:  
+it shows a ghost mark to let you know what move you make
+
+- alternate player on restarts:  
+alternates who goes first every round so nobody can complain about X privilege.
+
+- holy strikeThru:  
+highlights and animates the winning cells in green and shoots a red line right through rows, columns, or diagonals.
+<details>
+<summary></summary>
+this bloody strikeThru and its animation made my brain fry, so please enjoy it and praise me ;\)
+<br><br>
+</details>
+
+- draw detection:  
+it detects draws (ties). 
+
+- sacred aesthetics:  
+beige colored bg, so your eyes don't hurt when you keep playing.
+
+<br>
+
+--- 
+# Author:
+Krish Rupawat  
+<a href="https://github.com/ogkrrish">ogkrrish</a>
+
+
+umm, is that me? (. ❛ ᴗ ❛.)
+
+---
