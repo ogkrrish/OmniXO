@@ -7,6 +7,7 @@
 
 body {
 	margin: 0;
+      background-color: beige;
 }
 
 /* sacred variables */
@@ -144,7 +145,7 @@ body {
 .cell.circle::after {
 	width: calc(var(--mark-size) * 0.7);
 	height: calc(var(--mark-size) * 0.7);
-	background-color: white;
+	background-color: beige;
 }
 
 /* hover effects for X */
@@ -155,7 +156,7 @@ body {
 	position: absolute;
 	width: calc(var(--mark-size) * 0.15);
 	height: var(--mark-size);
-	background-color: rgb(108, 108, 108);
+	background-color: rgb(166, 166, 166);
 }
 
 .board.x .cell:not(.x):not(.circle):hover::before {
@@ -184,7 +185,7 @@ body {
 .board.circle .cell:not(.x):not(.circle):hover::after {
 	width: calc(var(--mark-size) * 0.7);
 	height: calc(var(--mark-size) * 0.7);
-	background-color: white;
+	background-color: beige;
 }
 
 /* message */
@@ -233,6 +234,7 @@ body {
 /* strikethru on winning cells */
 
 .winning-strikethru {
+      display: none;
       position: absolute;
       left: 10%;
       top: 50%;
