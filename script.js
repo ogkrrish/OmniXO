@@ -19,7 +19,7 @@ const winningCombinations = [
 ];
 let gameOver = false;
 
-// added cells
+// fetched cells
 const cellElements = document.querySelectorAll("[data-cell]");
 
 // initialize board and hovering logic
