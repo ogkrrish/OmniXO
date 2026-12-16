@@ -48,12 +48,14 @@ header {
       letter-spacing: 2px;
       color: orange;
 }
-
+.title .accent {
+      color: red;
+}
 /* the smaller title, its sidekick */
 .subtitle{
       margin: 4px 0 0;
       font-size: 1 rem;
-      color: #5c574f
+      color: purple;
 }
 
 /* another mode cum title  */
