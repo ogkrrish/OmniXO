@@ -198,10 +198,11 @@ body {
 	right: 0;
 	bottom: 0;
 	background-color: rgba(0, 0, 0, 0.9);
+      text-align: center;
 	justify-content: center;
 	align-items: center;
 	color: white;
-	font-size: 5rem;
+	font-size: clamp(2.5rem, 10vw, 5rem);
 	flex-direction: column;
       z-index: 20;
 }
