@@ -165,6 +165,11 @@ body {
       font-size: 5rem;
       flex-direction: column;
 }
+.winning-message.show{
+      display: flex;
+}
+
+/* winning button */
 
 .winning-message button{
       display: block;
@@ -178,7 +183,4 @@ body {
       background-color: brown;
       color: white;
       border-color: white;
-}
-.winning-message.show{
-      display: flex;
 }
