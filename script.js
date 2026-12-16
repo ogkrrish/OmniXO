@@ -1,8 +1,11 @@
+// initialize board and hovering logic
+startGame();
 
 // variable assignment
 const x_class = 'x';
 const circle_class = 'circle';
-let circleTurn;
+let circleTurn = false;
+let circleStarter = false;
 const board = document.getElementById('board');
 
 // added cells 
@@ -42,4 +45,15 @@ function setBoardHover(){
       else{
             board.classList.add(x_class)
       }
+}
+
+// initializes the board for new match
+function startGame(){
+      circleTurn = circleStarter;
+      cellElements.forEach(cell => {
+            cell.classList.remove(x_class);
+            cell.classList(circle_class);
+            cell.addEventListener('click', handleClick, {once : true})
+      })
+      setBoardHover();
 }
