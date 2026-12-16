@@ -78,7 +78,7 @@ function startGame() {
 		cell.classList.remove(x_class);
 		cell.classList.remove(circle_class);
 		cell.addEventListener("click", handleClick, { once: true });
-            cell.classList.remove("winning");
+		cell.classList.remove("winning");
 	});
 	setBoardHover();
 	gameOver = false;
@@ -108,12 +108,13 @@ function isDraw() {
 
 // termination of game
 function endGame(draw) {
-	console.log("endGame called:", draw);
 	if (draw) {
 		winningMessageTextElement.innerHTML = "<strong>Draw!</strong>";
 	} else {
 		winningMessageTextElement.innerHTML = `<strong>${circleTurn ? "O's" : "X's"}</strong> Wins!`;
+		setTimeout(() => {
+			winningMessageElement.classList.add("show");
+		}, 500);
+		gameOver = true;
 	}
-	winningMessageElement.classList.add("show");
-	gameOver = true;
 }
