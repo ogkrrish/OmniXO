@@ -1,5 +1,3 @@
-// initialize board and hovering logic
-startGame();
 
 // variable assignment
 const x_class = 'x';
@@ -10,6 +8,9 @@ const board = document.getElementById('board');
 
 // added cells 
 const cellElements = document.querySelectorAll('[data-cell]')
+
+// initialize board and hovering logic
+startGame();
 
 // looping thru cells
 cellElements.forEach(cell => {
@@ -52,7 +53,7 @@ function startGame(){
       circleTurn = circleStarter;
       cellElements.forEach(cell => {
             cell.classList.remove(x_class);
-            cell.classList(circle_class);
+            cell.classList.remove(circle_class);
             cell.addEventListener('click', handleClick, {once : true})
       })
       setBoardHover();
