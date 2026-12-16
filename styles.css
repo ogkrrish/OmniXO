@@ -156,7 +156,7 @@ body {
 	position: absolute;
 	width: calc(var(--mark-size) * 0.15);
 	height: var(--mark-size);
-	background-color: rgb(166, 166, 166);
+	background-color: lightgray;
 }
 
 .board.x .cell:not(.x):not(.circle):hover::before {
@@ -179,7 +179,7 @@ body {
 .board.circle .cell:not(.x):not(.circle):hover::before {
 	width: var(--mark-size);
 	height: var(--mark-size);
-	background-color: rgb(108, 108, 108);
+	background-color: lightgray;
 }
 
 .board.circle .cell:not(.x):not(.circle):hover::after {
