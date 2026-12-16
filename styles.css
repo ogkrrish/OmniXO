@@ -45,9 +45,33 @@ body {
 }
 
 /* highlighting winning cell  */
+
 .cell.winning {
 	background-color: lightgreen;
 }
+
+/* strikethru on winning cells */
+
+.winning-strikethru {
+      position: absolute;
+      left: 10%;
+      top: 50%;
+      width: 80%;
+      height: 5px;
+      background-color: orange;
+      border-radius: 5px;
+      z-index: 1;
+
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: strikeThru 0.4s ease-out forwards;
+}
+@keyframes strikeThru {
+      to{
+            transform: scaleX(1);
+      }
+}
+
 /* getting rid of extra borders */
 
 .cell:nth-child(1),
@@ -55,6 +79,7 @@ body {
 .cell:nth-child(3) {
 	border-top: none;
 }
+
 .cell:nth-child(1),
 .cell:nth-child(4),
 .cell:nth-child(7) {
