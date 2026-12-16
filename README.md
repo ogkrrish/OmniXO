@@ -35,7 +35,7 @@ they draw themselves instead of awkwardly teleporting onto the board
 it shows a ghost mark to let you know what move you make
 
 - alternate player on restarts:  
-alternates who goes first every round so nobody can complain about X privilege.
+alternates who goes first every round so nobody will complain about "first privelege".
 
 - holy strikeThru:  
 highlights and animates the winning cells in green and shoots a red line right through rows, columns, or diagonals.
