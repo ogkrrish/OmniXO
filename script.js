@@ -40,6 +40,7 @@ function handleClick(e) {
 		winningCombination.forEach((index) => {
 			cellElements[index].classList.add("winning");
 		});
+
 		endGame(false);
 	} else if (isDraw()) {
 		endGame(true);
@@ -72,7 +73,7 @@ function setBoardHover() {
 
 // initializes the board for new match
 function startGame() {
-      gameOver = false;
+	gameOver = false;
 	winningMessageElement.classList.remove("show");
 	circleTurn = circleStarter;
 	cellElements.forEach((cell) => {
@@ -112,9 +113,10 @@ function endGame(draw) {
 		winningMessageTextElement.innerHTML = "<strong>Draw!</strong>";
 	} else {
 		winningMessageTextElement.innerHTML = `<strong>${circleTurn ? "O's" : "X's"}</strong> Wins!`;
-		setTimeout(() => {
-			winningMessageElement.classList.add("show");
-		}, 500);
-		gameOver = true;
 	}
+	setTimeout(() => {
+		winningMessageElement.classList.add("show");
+	}, 500);
+	gameOver = true;
 }
+
