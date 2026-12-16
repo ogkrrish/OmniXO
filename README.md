@@ -104,5 +104,5 @@ umm, is that me? (. ❛ ᴗ ❛.)
 ---
 
 > **PS: resource for animations:**  
-> https://www.w3schools.com/css/css3_animations.asp
+> https://www.w3schools.com/css/css3_animations.asp  
 >  https://www.youtube.com/watch?v=NLZnWWIw58w
