@@ -218,7 +218,8 @@ body {
 
 /* highlighting winning cell  */
 
-.cell.winning {
+.cell.winning, 
+.cell.winning.circle::after {
 	background-color: lightgreen;
 }
 
