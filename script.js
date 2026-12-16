@@ -76,6 +76,7 @@ function startGame() {
 		cell.addEventListener("click", handleClick, { once: true });
 	});
 	setBoardHover();
+      gameOver = false;
 }
 
 // restart logic
