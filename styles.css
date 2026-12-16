@@ -31,19 +31,23 @@ body {
 	width: var(--cell-size);
 	height: var(--cell-size);
 	border: 3px solid black;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-      cursor: pointer;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	position: relative;
+	cursor: pointer;
 }
 
 /* for preoccupied cells */
 .cell.x,
 .cell.circle {
-      cursor: not-allowed;
+	cursor: not-allowed;
 }
 
+/* highlighting winning cell  */
+.cell.winning {
+	background-color: lightgreen;
+}
 /* getting rid of extra borders */
 
 .cell:nth-child(1),
@@ -69,118 +73,117 @@ body {
 	border-bottom: none;
 }
 
-
 /* created X */
 
 .cell.x::before,
 .cell.x::after {
-      content: '';
-      position: absolute;
-      width: calc(var(--mark-size)*0.15);
-      height: var(--mark-size);
-      background-color: black;
+	content: "";
+	position: absolute;
+	width: calc(var(--mark-size) * 0.15);
+	height: var(--mark-size);
+	background-color: black;
 }
 
-.cell.x::before{
-      transform: rotate(45deg);
+.cell.x::before {
+	transform: rotate(45deg);
 }
-.cell.x::after{
-      transform: rotate(-45deg);
+.cell.x::after {
+	transform: rotate(-45deg);
 }
 
 /* created O */
 
 .cell.circle::before,
 .cell.circle::after {
-      content: '';
-      position: absolute;
-      border-radius: 50%;
+	content: "";
+	position: absolute;
+	border-radius: 50%;
 }
 
-.cell.circle::before{
-      width: var(--mark-size);
-      height: var(--mark-size);
-      background-color: black;
+.cell.circle::before {
+	width: var(--mark-size);
+	height: var(--mark-size);
+	background-color: black;
 }
 
-.cell.circle::after{
-      width: calc(var(--mark-size)*0.7);
-      height: calc(var(--mark-size) * 0.7);
-      background-color: white;
+.cell.circle::after {
+	width: calc(var(--mark-size) * 0.7);
+	height: calc(var(--mark-size) * 0.7);
+	background-color: white;
 }
 
 /* hover effects for X */
 
 .board.x .cell:not(.x):not(.circle):hover::before,
 .board.x .cell:not(.x):not(.circle):hover::after {
-      content: '';
-      position: absolute;
-      width: calc(var(--mark-size)*0.15);
-      height: var(--mark-size);
-      background-color: rgb(108, 108, 108);
+	content: "";
+	position: absolute;
+	width: calc(var(--mark-size) * 0.15);
+	height: var(--mark-size);
+	background-color: rgb(108, 108, 108);
 }
 
 .board.x .cell:not(.x):not(.circle):hover::before {
-      transform: rotate(45deg);
+	transform: rotate(45deg);
 }
 
-.board.x .cell:not(.x):not(.circle):hover::after{
-      transform: rotate(-45deg);
+.board.x .cell:not(.x):not(.circle):hover::after {
+	transform: rotate(-45deg);
 }
 
 /* hover effects for O */
 
 .board.circle .cell:not(.x):not(.circle):hover::before,
-.board.circle .cell:not(.x):not(.circle):hover::after{
-      content: '';
-      position: absolute;
-      border-radius: 50%;
+.board.circle .cell:not(.x):not(.circle):hover::after {
+	content: "";
+	position: absolute;
+	border-radius: 50%;
 }
 
 .board.circle .cell:not(.x):not(.circle):hover::before {
-      width: var(--mark-size);
-      height: var(--mark-size);
-      background-color: rgb(108, 108, 108);
+	width: var(--mark-size);
+	height: var(--mark-size);
+	background-color: rgb(108, 108, 108);
 }
 
 .board.circle .cell:not(.x):not(.circle):hover::after {
-      width: calc(var(--mark-size)*0.7);
-      height: calc(var(--mark-size) * 0.7);
-      background-color: white;
+	width: calc(var(--mark-size) * 0.7);
+	height: calc(var(--mark-size) * 0.7);
+	background-color: white;
 }
 
 /* message */
 
-.winning-message{
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-color: rgba(0, 0, 0, 0.9);
-      justify-content: center;
-      align-items: center;
-      color: white;
-      font-size: 5rem;
-      flex-direction: column;
+.winning-message {
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(0, 0, 0, 0.9);
+	justify-content: center;
+	align-items: center;
+	color: white;
+	font-size: 5rem;
+	flex-direction: column;
 }
-.winning-message.show{
-      display: flex;
+.winning-message.show {
+	display: flex;
 }
 
 /* winning button */
 
-.winning-message button{
-      display: block;
-      font-size: 2rem;
-      background-color: wheat;
-      padding: .25em .5em;
-      cursor: pointer;
+.winning-message button {
+	display: block;
+	font-size: 2rem;
+	background-color: wheat;
+	padding: 0.25em 0.5em;
+	cursor: pointer;
 }
 
-.winning-message button:hover{
-      background-color: brown;
-      color: white;
-      border-color: white;
+.winning-message button:hover {
+	background-color: brown;
+	color: white;
+	border-color: white;
 }

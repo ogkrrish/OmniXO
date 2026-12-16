@@ -36,6 +36,10 @@ function handleClick(e) {
 	placeMark(cell, currentClass);
 
 	if (checkWin(currentClass)) {
+		const winningCombination = checkWin(currentClass);
+		winningCombination.forEach((index) => {
+			cellElements[index].classList.add("winning");
+		});
 		endGame(false);
 	} else if (isDraw()) {
 		endGame(true);
@@ -68,7 +72,7 @@ function setBoardHover() {
 
 // initializes the board for new match
 function startGame() {
-      winningMessageElement.classList.remove("show");
+	winningMessageElement.classList.remove("show");
 	circleTurn = circleStarter;
 	cellElements.forEach((cell) => {
 		cell.classList.remove(x_class);
@@ -76,7 +80,7 @@ function startGame() {
 		cell.addEventListener("click", handleClick, { once: true });
 	});
 	setBoardHover();
-      gameOver = false;
+	gameOver = false;
 }
 
 // restart logic
@@ -87,7 +91,7 @@ restartButton.addEventListener("click", () => {
 
 // winning combination
 function checkWin(currentClass) {
-	return winningCombinations.some((combination) => {
+	return winningCombinations.find((combination) => {
 		return combination.every((index) => {
 			return cellElements[index].classList.contains(currentClass);
 		});
@@ -110,5 +114,5 @@ function endGame(draw) {
 		winningMessageTextElement.innerHTML = `<strong>${circleTurn ? "O's" : "X's"}</strong> Wins!`;
 	}
 	winningMessageElement.classList.add("show");
-      gameOver = true;
+	gameOver = true;
 }
