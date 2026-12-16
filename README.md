@@ -84,6 +84,15 @@ like 1v1 online, 1vBot, 4x4, 5x5 and the *ULTIMATE Tic-Tac-Toe***
 6. and much more
 <br><br>
 
+---
+# AI usage delclaration:
+i have used AI in this project to help me with debugging and fixing logics that were going constantly in the wrong direction.
+
+i have also used AI to learn about CSS animations in this project, strike-thru animations specifically.
+
+rest of the entire animations, UI, skeleton, text, README and logic is entirely handwritten, except the strikethru animation, it was screwing my brain (i took AI help in it).
+<br><br>
+
 --- 
 # Author:
 Krish Rupawat  
