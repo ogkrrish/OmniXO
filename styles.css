@@ -1,4 +1,4 @@
-/* automatic padding adjustments*/
+/* padding and border adjustments*/
 *,
 *::after,
 *::before {
@@ -15,14 +15,21 @@ body {
 	--mark-size: calc(var(--cell-size) * 0.9);
 }
 
-/* actual board, which is centered omg */
+/* a wrapper for the game, which is centered omg */
 .board {
+      position: relative;
 	width: 100vw;
 	height: 100dvh;
 	display: grid;
 	justify-content: center;
 	align-content: center;
 	align-items: center;
+}
+
+/* generates the 3*3 skeleton for cells*/
+.grid {
+      position: relative;
+      display: grid;
 	grid-template-columns: repeat(3, auto);
 }
 
@@ -245,3 +252,4 @@ body {
             transform: scaleX(1);
       }
 }
+
