@@ -4,7 +4,7 @@ const circle_class = "circle";
 let circleTurn = false;
 let circleStarter = false;
 const board = document.getElementById("board");
-const restartButton = document.getElementById('restartButton');
+const restartButton = document.getElementById("restartButton");
 const winningMessageTextElement = document.querySelector("[data-winning-message-text]");
 const winningMessageElement = document.getElementById("winning-message");
 const winningCombinations = [
@@ -17,6 +17,7 @@ const winningCombinations = [
 	[0, 4, 8],
 	[2, 4, 6],
 ];
+let gameOver = false;
 
 // added cells
 const cellElements = document.querySelectorAll("[data-cell]");
@@ -26,6 +27,9 @@ startGame();
 
 // main logic body
 function handleClick(e) {
+	if (gameOver) {
+		return;
+	}
 	const cell = e.target;
 	const currentClass = circleTurn ? circle_class : x_class;
 
@@ -64,6 +68,7 @@ function setBoardHover() {
 
 // initializes the board for new match
 function startGame() {
+      winningMessageElement.classList.remove("show");
 	circleTurn = circleStarter;
 	cellElements.forEach((cell) => {
 		cell.classList.remove(x_class);
@@ -71,7 +76,6 @@ function startGame() {
 		cell.addEventListener("click", handleClick, { once: true });
 	});
 	setBoardHover();
-      winningMessageElement.classList.remove('show');
 }
 
 // restart logic
@@ -105,4 +109,5 @@ function endGame(draw) {
 		winningMessageTextElement.innerHTML = `<strong>${circleTurn ? "O's" : "X's"}</strong> Wins!`;
 	}
 	winningMessageElement.classList.add("show");
+      gameOver = true;
 }
