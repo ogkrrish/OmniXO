@@ -82,15 +82,36 @@ body {
 	width: calc(var(--mark-size) * 0.15);
 	height: var(--mark-size);
 	background-color: black;
+	transform-origin: center;
+	animation: drawX 0.2s ease-out both;
 }
 
 .cell.x::before {
+	animation-name: drawXBefore;
 	transform: rotate(45deg);
 }
-.cell.x::after {
-	transform: rotate(-45deg);
+
+@keyframes drawXBefore {
+      from {
+            transform: rotate(45deg) scaleY(0);
+      }
+      to{
+            transform: rotate(45deg) scaleY(1);
+      }
 }
 
+.cell.x::after {
+	animation-name: drawXAfter;   
+	transform: rotate(-45deg);
+}
+@keyframes drawXAfter {
+      from {
+            transform: rotate(-45deg) scaleY(0);
+      }
+      to{
+            transform: rotate(-45deg) scaleY(1);
+      }
+}
 /* created O */
 
 .cell.circle::before,
