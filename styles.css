@@ -19,8 +19,8 @@ body {
 /* a wrapper for the game, which is centered omg */
 .board {
       position: relative;
-	width: 100vw;
-	height: 100dvh;
+	width: 100%;
+	min-height: 100dvh;
 	display: grid;
 	justify-content: center;
 	align-content: center;
