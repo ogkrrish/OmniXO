@@ -7,6 +7,17 @@ const board = document.getElementById("board");
 const restartButton = document.getElementById("restartButton");
 const winningMessageTextElement = document.querySelector("[data-winning-message-text]");
 const winningMessageElement = document.getElementById("winning-message");
+const winningStrikeThru = document.getElementById("winning-strikeThru");
+const winningLineStyles = [
+	{ top: "16.67%", left: "0%", width: "100%", angle: "0deg" }, // top row
+	{ top: "50%", left: "0%", width: "100%", angle: "0deg" }, // middle row
+	{ top: "83.33%", left: "0%", width: "100%", angle: "0deg" }, // bottom row
+	{ top: "0%", left: "16.67%", width: "100%", angle: "90deg" }, // left column
+	{ top: "0%", left: "50%", width: "100%", angle: "90deg" }, // middle column
+	{ top: "0%", left: "83.33%", width: "100%", angle: "90deg" }, // right column
+	{ top: "0%", left: "0%", width: "141.4%", angle: "45deg" }, // left diagonal
+	{ top: "0%", left: "100%", width: "141.4%", angle: "135deg" }, // right diagonal
+];
 const winningCombinations = [
 	[0, 1, 2],
 	[3, 4, 5],
@@ -35,12 +46,12 @@ function handleClick(e) {
 
 	placeMark(cell, currentClass);
 
-	if (checkWin(currentClass)) {
-		const winningCombination = checkWin(currentClass);
+	const winningCombination = checkWin(currentClass);
+	if (winningCombination) {
 		winningCombination.forEach((index) => {
 			cellElements[index].classList.add("winning");
 		});
-
+		drawWinningLine(winningCombinations.indexOf(winningCombination));
 		endGame(false);
 	} else if (isDraw()) {
 		endGame(true);
@@ -75,13 +86,14 @@ function setBoardHover() {
 function startGame() {
 	gameOver = false;
 	winningMessageElement.classList.remove("show");
+	winningStrikeThru.classList.remove("show");
 	circleTurn = circleStarter;
 	cellElements.forEach((cell) => {
 		cell.classList.remove(x_class);
 		cell.classList.remove(circle_class);
 		cell.classList.remove("winning");
-            cell.removeEventListener('click', handleClick)
-		cell.addEventListener('click', handleClick, { once: true });
+		cell.removeEventListener("click", handleClick);
+		cell.addEventListener("click", handleClick, { once: true });
 	});
 	setBoardHover();
 }
@@ -108,6 +120,17 @@ function isDraw() {
 	});
 }
 
+// animates the strikeThru
+function drawWinningLine(index) {
+	const style = winningLineStyles[index];
+	winningStrikethru.style.top = style.top;
+	winningStrikethru.style.left = style.left;
+	winningStrikethru.style.width = style.width;
+
+      winningStrikeThru.style.setProperty("--angle", style.angle);
+      winningStrikeThru.classList.add("show");
+}
+
 // termination of game
 function endGame(draw) {
 	if (draw) {
@@ -120,4 +143,3 @@ function endGame(draw) {
 	}, 500);
 	gameOver = true;
 }
-

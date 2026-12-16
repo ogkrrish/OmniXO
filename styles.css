@@ -203,6 +203,7 @@ body {
 	color: white;
 	font-size: 5rem;
 	flex-direction: column;
+      z-index: 20;
 }
 .winning-message.show {
 	display: flex;
@@ -233,25 +234,26 @@ body {
 
 /* strikethru on winning cells */
 
-.winning-strikethru {
+.winning-strikeThru {
       display: none;
       position: absolute;
-      left: 10%;
-      top: 50%;
-      width: 80%;
-      height: 5px;
+      height: 6px;
       background-color: red;
       border-radius: 5px;
-
-      transform: scaleX(0);
-      transform-origin: left;
+      transform-origin: left center;
+      z-index: 10;
+      margin-top: -3px;
 }
-.cell.winning .winning-strikethru{
+.winning-strikeThru.show{
+      display: block;
     animation  : strikeThru 0.4s ease-out forwards;
 }     
 @keyframes strikeThru {
+      from {
+            transform: rotate(var(--angle)) scaleX(0);
+      }
       to{
-            transform: scaleX(1);
+            transform: rotate(var(--angle)) scaleX(1);
       }
 }
 
