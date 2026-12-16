@@ -80,7 +80,8 @@ function startGame() {
 		cell.classList.remove(x_class);
 		cell.classList.remove(circle_class);
 		cell.classList.remove("winning");
-		cell.addEventListener("click", handleClick, { once: true });
+            cell.removeEventListener('click', handleClick)
+		cell.addEventListener('click', handleClick, { once: true });
 	});
 	setBoardHover();
 }
