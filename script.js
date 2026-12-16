@@ -16,5 +16,15 @@ cellElements.forEach(cell => {
 // main logic
 function handleClick(e){
       const cell =  e.target;
-      const currentCell = circleTurn ? circle_class : x_class;
+      const currentClass = circleTurn ? circle_class: x_class;
+      placeMark (cell, currentClass);
+      swapTurns();
+}
+
+function placeMark(cell, currentClass){
+      cell.classList.add(currentClass);
+}
+
+function swapTurns(){
+      circleTurn = !circleTurn;
 }
