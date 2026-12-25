@@ -12,7 +12,7 @@ body {
 
 header {
 	text-align: center;
-	margin-bottom: 3rem;
+	margin-bottom: 3.5rem;
 }
 
 /* sacred variables */
@@ -51,15 +51,15 @@ header {
 /* the smaller title, its sidekick */
 .subtitle {
 	margin: 6px 0 0;
-	font-size: 1.25rem;
+	font-size: 1rem;
 	color: purple;
 }
 
 /* another mode cum title  */
 .version {
 	margin-bottom: 3rem;
-	padding: 5px 15px;
-	font-size: 1rem;
+	padding: 7px 15px;
+	font-size: 1.2rem;
 	border-radius: 999px;
 	font-weight: bold;
 	background-color: aqua;
@@ -68,7 +68,7 @@ header {
 
 /* turn indicator  */
 .turnTeller {
-	margin-bottom: 2rem;
+	margin-bottom: 1.5rem;
 	padding: 8px 20px;
 	font-size: 2.5rem;
 	font-weight: bold;
