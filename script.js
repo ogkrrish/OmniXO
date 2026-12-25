@@ -12,6 +12,7 @@ const winningStrikeThru = document.getElementById("winning-strikeThru");
 const turnIndicator = document.getElementById("turnTeller");
 const xPlaceSound = new Audio("sounds/clickX.mp3");
 const oPlaceSound = new Audio("sounds/clickO.mp3");
+const illegalSound = new Audio("sounds/illegal.mp3");
 const winSound = new Audio("sounds/win.mp3");
 const loseSound = new Audio("sounds/lose.mp3"); // for future
 const drawSound = new Audio("sounds/draw.mp3");
@@ -51,6 +52,10 @@ function handleClick(e) {
 		return;
 	}
 	const cell = e.target;
+	if (cell.classList.contains(x_class) || cell.classList.contains(circle_class)) {
+		playSound(illegalSound);
+		return;
+	}
 	const currentClass = circleTurn ? circle_class : x_class;
 
 	placeMark(cell, currentClass);
@@ -132,7 +137,7 @@ function startGame() {
 		cell.classList.remove(circle_class);
 		cell.classList.remove("winning");
 		cell.removeEventListener("click", handleClick);
-		cell.addEventListener("click", handleClick, { once: true });
+		cell.addEventListener("click", handleClick);
 	});
 	setBoardHover();
 }
