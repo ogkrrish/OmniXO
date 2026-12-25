@@ -49,22 +49,22 @@ header {
 	z-index: -1;
 	opacity: 0;
 	filter: blur(35px);
-	transition: opacity 0.5s ease;
+	transition: opacity 1s ease;
 }
 
 .grid.win-glow::before {
 	background-color: lightgreen;
-	opacity: 0.5;
+	opacity: 0.8;
 }
 
 .grid.draw-glow::before {
 	background-color: orange;
-	opacity: 0.5;
+	opacity: 0.8;
 }
 
 .grid.lose-glow::before { 			/* for future */
       background-color: red;
-      opacity: 0.65;
+      opacity: 0.8;
 }
 
 /* my title  */
