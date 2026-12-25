@@ -45,6 +45,7 @@ const cellElements = document.querySelectorAll("[data-cell]");
 // fetch toggles
 let soundON = true;
 const soundToggle = document.getElementById("soundToggle");
+const themeToggle = document.getElementById("themeToggle");
 
 // initialize board and hovering logic and tell player's turn
 startGame();
@@ -209,18 +210,28 @@ function endGame(draw) {
 }
 
 // sound toggle
-soundToggle.addEventListener("click" , () => {
-	soundON= !soundON;
-	if(soundON){
+soundToggle.addEventListener("click", () => {
+	soundON = !soundON;
+	if (soundON) {
 		soundToggle.textContent = "🔊";
-	}
-	else{
+	} else {
 		soundToggle.textContent = "🔇";
 	}
-})
+});
+
+// theme toggle
+themeToggle.addEventListener("click", () => {
+	document.body.classList.toggle("dark-mode");
+
+	if (document.body.classList.contains("dark-mode")) {
+		themeToggle.textContent = "☀️";
+	} else {
+		themeToggle.textContent = "🌙";
+	}
+});
 
 // test (uncomment this and change accordingly)
-//  sound volume 
+//  sound volume
 // xPlaceSound.volume = 1;
 // oPlaceSound.volume = 1;
 // winSound.volume = 2;

@@ -38,8 +38,8 @@ header {
 	border: 2px solid black;
 	border-radius: 100px;
 	cursor: pointer;
-
  }
+
 /* a wrapper for the game, which is centered omg */
 .board {
 	position: relative;
@@ -344,4 +344,50 @@ header {
 	to {
 		transform: rotate(var(--angle)) scaleX(1);
 	}
+}
+
+/* themes : dark mode and light mode (default) */
+
+body,
+.cell,
+.settings button {
+	transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode {
+	background-color: darkslategray;
+	color: beige;
+}
+
+body.dark-mode .cell.x::before,
+body.dark-mode .cell.x::after,
+body.dark-mode .cell.circle::before {
+	background-color: beige;
+}
+body.dark-mode .cell.circle::after {
+	background-color: darkslategray;
+}
+
+body.dark-mode .cell {
+	border-color: wheat;
+}
+
+body.dark-mode .board.x .cell:not(.x):not(.circle):hover::before,
+body.dark-mode .board.x .cell:not(.x):not(.circle):hover::after,
+body.dark-mode .board.circle .cell:not(.x):not(.circle):hover::before {
+	background-color: gray;
+}
+
+body.dark-mode .board.circle .cell:not(.x):not(.circle):hover::after {
+ background-color: darkslategray;
+}
+
+body.dark-mode .turnTeller {
+	color: beige
+}
+
+body.dark-mode .settings button {
+	background-color: slategray;
+	color: beige;
+	border-color: wheat;
 }
