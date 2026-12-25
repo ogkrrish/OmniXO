@@ -109,6 +109,11 @@ header {
 	animation: ambientPulse 1.5s ease-in-out infinite;
 }
 
+.grid.glow-fade::before {
+	opacity: 0;
+	animation: none;
+}
+
 @keyframes ambientPulse {
 	0%,
 	100% {

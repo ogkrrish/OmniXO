@@ -48,7 +48,7 @@ let darkMode = localStorage.getItem("darkMode") === "true";
 const soundToggle = document.getElementById("soundToggle");
 const themeToggle = document.getElementById("themeToggle");
 
-// uses local storage to fetch recent settings 
+// uses local storage to fetch recent settings
 if (darkMode) {
 	document.body.classList.add("dark-mode");
 	themeToggle.textContent = "☀️";
@@ -153,9 +153,13 @@ function startGame() {
 	winningStrikeThru.classList.remove("show");
 	circleTurn = circleStarter;
 	tellTurn();
-	grid.classList.remove("win-glow");
-	grid.classList.remove("draw-glow");
-	grid.classList.remove("lose-glow"); // for future
+	grid.classList.add("glow-fade");
+	setTimeout(() => {
+		grid.classList.remove("win-glow");
+		grid.classList.remove("draw-glow");
+		grid.classList.remove("lose-glow"); // for future
+		grid.classList.remove("glow-fade");
+	}, 2000);
 	cellElements.forEach((cell) => {
 		cell.classList.remove(x_class);
 		cell.classList.remove(circle_class);
