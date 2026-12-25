@@ -7,12 +7,12 @@
 
 body {
 	margin: 0;
-      background-color: beige;
+	background-color: beige;
 }
 
 header {
-      text-align: center;
-      margin-bottom: 50px;
+	text-align: center;
+	margin-bottom: 3rem;
 }
 
 /* sacred variables */
@@ -23,54 +23,54 @@ header {
 
 /* a wrapper for the game, which is centered omg */
 .board {
-      position: relative;
+	position: relative;
 	width: 100%;
 	min-height: 100dvh;
 	display: flex;
-      padding: 6vh 20px 40px;
-      flex-direction: column;
+	padding: 6vh 20px 40px;
+	flex-direction: column;
 	align-items: center;
 }
 
-
 /* generates the 3*3 skeleton for cells*/
 .grid {
-      position: relative;
-      display: grid;
+	position: relative;
+	display: grid;
 	grid-template-columns: repeat(3, auto);
 }
 
 /* my title  */
-.title{
-      margin: 0;
-      font-size: 5rem;
-      color: orange;
+.title {
+	margin: 0;
+	font-size: 5rem;
+	color: orange;
 }
 .title .accent {
-      color: red;
+	color: red;
 }
 /* the smaller title, its sidekick */
-.subtitle{
-      margin: 6px 0 0;
-      font-size: 1.2rem;
-      color: purple;
+.subtitle {
+	margin: 6px 0 0;
+	font-size: 1.25rem;
+	color: purple;
 }
 
 /* another mode cum title  */
-.version{
-      margin-bottom: 5rem;
-      padding: 4px 12px;
-      font-size: 1rem;
-      border-radius: 999px;
-      font-weight: bold;
-      background-color: aqua;
-      border: 2px solid black;
+.version {
+	margin-bottom: 3rem;
+	padding: 5px 15px;
+	font-size: 1rem;
+	border-radius: 999px;
+	font-weight: bold;
+	background-color: aqua;
+	border: 2px solid black;
 }
 
 /* turn indicator  */
 .turnTeller {
-	margin-bottom: 3rem;
-	font-size: 2rem;
+	margin-bottom: 2rem;
+	padding: 8px 20px;
+	font-size: 2.5rem;
 	font-weight: bold;
 	color: black;
 }
@@ -166,15 +166,15 @@ header {
 	content: "";
 	position: absolute;
 	border-radius: 50%;
-      animation: drawCircle 0.2s ease-out both;
+	animation: drawCircle 0.2s ease-out both;
 }
 @keyframes drawCircle {
-      from {
-            transform: scale(0);
-      }
-      to {
-            transform: scale(1);
-      }
+	from {
+		transform: scale(0);
+	}
+	to {
+		transform: scale(1);
+	}
 }
 
 .cell.circle::before {
@@ -239,13 +239,13 @@ header {
 	right: 0;
 	bottom: 0;
 	background-color: rgba(0, 0, 0, 0.9);
-      text-align: center;
+	text-align: center;
 	justify-content: center;
 	align-items: center;
 	color: white;
 	font-size: clamp(2.5rem, 10vw, 5rem);
 	flex-direction: column;
-      z-index: 20;
+	z-index: 20;
 }
 .winning-message.show {
 	display: flex;
@@ -269,7 +269,7 @@ header {
 
 /* highlighting winning cell  */
 
-.cell.winning, 
+.cell.winning,
 .cell.winning.circle::after {
 	background-color: lightgreen;
 }
@@ -277,25 +277,24 @@ header {
 /* strikethru on winning cells */
 
 .winning-strikeThru {
-      display: none;
-      position: absolute;
-      height: 6px;
-      background-color: red;
-      border-radius: 5px;
-      transform-origin: left center;
-      z-index: 10;
-      margin-top: -3px;
+	display: none;
+	position: absolute;
+	height: 6px;
+	background-color: red;
+	border-radius: 5px;
+	transform-origin: left center;
+	z-index: 10;
+	margin-top: -3px;
 }
-.winning-strikeThru.show{
-      display: block;
-    animation  : strikeThru 0.4s ease-out forwards;
-}     
+.winning-strikeThru.show {
+	display: block;
+	animation: strikeThru 0.4s ease-out forwards;
+}
 @keyframes strikeThru {
-      from {
-            transform: rotate(var(--angle)) scaleX(0);
-      }
-      to{
-            transform: rotate(var(--angle)) scaleX(1);
-      }
+	from {
+		transform: rotate(var(--angle)) scaleX(0);
+	}
+	to {
+		transform: rotate(var(--angle)) scaleX(1);
+	}
 }
-
