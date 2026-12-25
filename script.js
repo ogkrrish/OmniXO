@@ -4,6 +4,7 @@ const circle_class = "circle";
 let circleTurn = false;
 let circleStarter = false;
 const board = document.getElementById("board");
+const grid = document.querySelector(".grid");
 const restartButton = document.getElementById("restartButton");
 const winningMessageTextElement = document.querySelector("[data-winning-message-text]");
 const winningMessageElement = document.getElementById("winning-message");
@@ -71,10 +72,9 @@ function handleClick(e) {
 
 // play required sound effects
 function playSound(sound) {
-	if (sound == restartSound){
+	if (sound == restartSound) {
 		sound.currentTime = 0.05;
-	}
-	else {
+	} else {
 		sound.currentTime = 0;
 	}
 	sound.play();
@@ -124,6 +124,9 @@ function startGame() {
 	winningStrikeThru.classList.remove("show");
 	circleTurn = circleStarter;
 	tellTurn();
+	grid.classList.remove("win-glow");
+	grid.classList.remove("draw-glow");
+	grid.classList.remove("lose-glow"); // for future
 	cellElements.forEach((cell) => {
 		cell.classList.remove(x_class);
 		cell.classList.remove(circle_class);
@@ -172,11 +175,13 @@ function drawWinningLine(index) {
 function endGame(draw) {
 	if (draw) {
 		winningMessageTextElement.innerHTML = "<strong>Draw!</strong>";
+		grid.classList.add("draw-glow");
 		setTimeout(() => {
 			playSound(drawSound);
 		}, 100);
 	} else {
 		winningMessageTextElement.innerHTML = `<strong>${circleTurn ? "O's" : "X's"}</strong> Wins!`;
+		grid.classList.add("win-glow");
 		setTimeout(() => {
 			playSound(winSound);
 		}, 100);
