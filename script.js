@@ -101,6 +101,7 @@ function startGame() {
 	winningMessageElement.classList.remove("show");
 	winningStrikeThru.classList.remove("show");
 	circleTurn = circleStarter;
+	tellTurn();
 	cellElements.forEach((cell) => {
 		cell.classList.remove(x_class);
 		cell.classList.remove(circle_class);
