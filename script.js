@@ -8,6 +8,7 @@ const restartButton = document.getElementById("restartButton");
 const winningMessageTextElement = document.querySelector("[data-winning-message-text]");
 const winningMessageElement = document.getElementById("winning-message");
 const winningStrikeThru = document.getElementById("winning-strikeThru");
+const turnIndicator = document.getElementById("turnTeller");
 const winningLineStyles = [
 	{ top: "16.67%", left: "0%", width: "100%", angle: "0deg" }, // top row
 	{ top: "50%", left: "0%", width: "100%", angle: "0deg" }, // middle row
@@ -33,8 +34,9 @@ let gameOver = false;
 // fetched cells
 const cellElements = document.querySelectorAll("[data-cell]");
 
-// initialize board and hovering logic
+// initialize board and hovering logic and tell player's turn
 startGame();
+tellTurn();
 
 // main logic body
 function handleClick(e) {
@@ -69,6 +71,17 @@ function placeMark(cell, currentClass) {
 // swapping turns logic
 function swapTurns() {
 	circleTurn = !circleTurn;
+	tellTurn();
+}
+
+// turn indicator 
+function tellTurn(){
+	if (circleTurn){
+		turnIndicator.textContent = "O's Turn";
+	}
+	else{
+		turnIndicator.textContent = "X's Turn";
+	}
 }
 
 // hovering logic

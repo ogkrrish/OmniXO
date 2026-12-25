@@ -67,6 +67,14 @@ header {
       border: 2px solid black;
 }
 
+/* turn indicator  */
+.turnTeller {
+	margin-bottom: 3rem;
+	font-size: 2rem;
+	font-weight: bold;
+	color: black;
+}
+
 /* individual square cells */
 .cell {
 	width: var(--cell-size);
