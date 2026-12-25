@@ -88,7 +88,7 @@ like 1v1 online, 1vBot, 4x4, 5x5 and the *ULTIMATE Tic-Tac-Toe***
 # AI usage delclaration:
 i have used AI in this project to help me with debugging and fixing logics that were going constantly in the wrong direction.
 
-i have also used AI to learn about CSS animations in this project, strike-thru animations specifically.
+i have also used AI to learn and refine CSS animations in this project, strike-thru animations and ambient lighting specifically.
 
 rest of the entire animations, UI, skeleton, text, README and logic is entirely handwritten, except the strikethru animation, it was screwing my brain (i took <a href= "https://www.youtube.com/watch?v=NLZnWWIw58w">YT</a> and AI help in it).
 <br><br>
