@@ -351,12 +351,16 @@ header {
 body,
 .cell,
 .settings button {
-	transition: background-color 0.3s ease, color 0.3s ease;
+	transition: background-color 1s ease, color 1s ease;
+}
+
+body.dark-mode .subtitle {
+	color: deeppink;
 }
 
 body.dark-mode {
 	background-color: darkslategray;
-	color: beige;
+	color: black;
 }
 
 body.dark-mode .cell.x::before,
@@ -369,7 +373,7 @@ body.dark-mode .cell.circle::after {
 }
 
 body.dark-mode .cell {
-	border-color: wheat;
+	border-color: white;
 }
 
 body.dark-mode .board.x .cell:not(.x):not(.circle):hover::before,
