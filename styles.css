@@ -366,7 +366,7 @@ body.dark-mode {
 body.dark-mode .cell.x::before,
 body.dark-mode .cell.x::after,
 body.dark-mode .cell.circle::before {
-	background-color: beige;
+	background-color: sandybrown;
 }
 body.dark-mode .cell.circle::after {
 	background-color: darkslategray;
@@ -379,7 +379,7 @@ body.dark-mode .cell {
 body.dark-mode .board.x .cell:not(.x):not(.circle):hover::before,
 body.dark-mode .board.x .cell:not(.x):not(.circle):hover::after,
 body.dark-mode .board.circle .cell:not(.x):not(.circle):hover::before {
-	background-color: gray;
+	background-color: wheat;
 }
 
 body.dark-mode .board.circle .cell:not(.x):not(.circle):hover::after {
