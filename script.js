@@ -42,10 +42,24 @@ let gameOver = false;
 // fetched cells
 const cellElements = document.querySelectorAll("[data-cell]");
 
-// fetch toggles
-let soundON = true;
+// fetch toggles from user or from local storage
+let soundON = localStorage.getItem("soundOn") !== "false";
+let darkMode = localStorage.getItem("darkMode") === "true";
 const soundToggle = document.getElementById("soundToggle");
 const themeToggle = document.getElementById("themeToggle");
+
+// uses local storage to fetch recent settings 
+if (darkMode) {
+	document.body.classList.add("dark-mode");
+	themeToggle.textContent = "☀️";
+} else {
+	themeToggle.textContent = "🌙";
+}
+if (soundON) {
+	soundToggle.textContent = "🔊";
+} else {
+	soundToggle.textContent = "🔇";
+}
 
 // initialize board and hovering logic and tell player's turn
 startGame();
@@ -212,6 +226,7 @@ function endGame(draw) {
 // sound toggle
 soundToggle.addEventListener("click", () => {
 	soundON = !soundON;
+	localStorage.setItem("soundON", soundON);
 	if (soundON) {
 		soundToggle.textContent = "🔊";
 	} else {
@@ -222,6 +237,7 @@ soundToggle.addEventListener("click", () => {
 // theme toggle
 themeToggle.addEventListener("click", () => {
 	document.body.classList.toggle("dark-mode");
+	localStorage.setItem("darkMode", darkMode);
 
 	if (document.body.classList.contains("dark-mode")) {
 		themeToggle.textContent = "☀️";
