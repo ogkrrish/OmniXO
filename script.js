@@ -203,7 +203,7 @@ function endGame(draw) {
 	}
 	setTimeout(() => {
 		winningMessageElement.classList.add("show");
-	}, 1600);
+	}, 2000);
 	gameOver = true;
 	board.classList.remove(x_class);
 	board.classList.remove(circle_class);
