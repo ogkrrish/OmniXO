@@ -78,7 +78,7 @@ function handleClick(e) {
 // play required sound effects
 function playSound(sound) {
 	if (sound == restartSound) {
-		sound.currentTime = 0.05;
+		sound.currentTime = 0.07;
 	} else {
 		sound.currentTime = 0;
 	}
