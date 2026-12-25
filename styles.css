@@ -254,7 +254,7 @@ header {
 .cell.circle::after {
 	width: calc(var(--mark-size) * 0.7);
 	height: calc(var(--mark-size) * 0.7);
-	background-color: beige;
+	background-color: transparent;
 }
 
 /* hover effects for X */
@@ -337,8 +337,7 @@ header {
 
 /* highlighting winning cell  */
 
-.cell.winning,
-.cell.winning.circle::after {
+.cell.winning {
 	background-color: lightgreen;
 }
 
