@@ -21,24 +21,24 @@ header {
 	--mark-size: calc(var(--cell-size) * 0.9);
 }
 
- /* game settings (will update this more later)  */
+/* game settings (will update this more later)  */
 
- .settings {
+.settings {
 	position: fixed;
 	display: flex;
 	top: 15px;
 	right: 15px;
 	gap: 10px;
 	z-index: 30;
- }
+}
 
- .settings button {
+.settings button {
 	font-size: 1.5rem;
 	background-color: wheat;
 	border: 2px solid black;
 	border-radius: 100px;
 	cursor: pointer;
- }
+}
 
 /* a wrapper for the game, which is centered omg */
 .board {
@@ -67,23 +67,44 @@ header {
 	inset: -25px;
 	z-index: -1;
 	opacity: 0;
-	filter: blur(35px);
+	filter: blur(55px);
+
+	background: radial-gradient(ellipse at 35% 40%, var(--glow-color), transparent 65%), radial-gradient(ellipse at 70% 60%, var(--glow-color), transparent 65%);
+
 	transition: opacity 1s ease;
 }
 
 .grid.win-glow::before {
 	background-color: lightgreen;
-	opacity: 0.8;
 }
 
 .grid.draw-glow::before {
 	background-color: orange;
-	opacity: 0.8;
 }
 
-.grid.lose-glow::before { 			/* for future */
-      background-color: red;
-      opacity: 0.8;
+.grid.lose-glow::before {
+	/* for future */
+	background-color: red;
+}
+
+.grid.win-glow::before,
+.grid.draw-glow::before,
+.grid.lose-glow::before {
+	opacity: 0.8;
+	animation: ambientPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes ambientPulse {
+	0%,
+	100% {
+		transform: scale(1);
+		opacity: 0.55;
+	}
+
+	50% {
+		transform: scale(1.2);
+		opacity: 0.85;
+	}
 }
 
 /* my title  */
@@ -351,7 +372,9 @@ header {
 body,
 .cell,
 .settings button {
-	transition: background-color 1s ease, color 1s ease;
+	transition:
+		background-color 1s ease,
+		color 1s ease;
 }
 
 body.dark-mode .subtitle {
@@ -383,11 +406,11 @@ body.dark-mode .board.circle .cell:not(.x):not(.circle):hover::before {
 }
 
 body.dark-mode .board.circle .cell:not(.x):not(.circle):hover::after {
- background-color: darkslategray;
+	background-color: darkslategray;
 }
 
 body.dark-mode .turnTeller {
-	color: beige
+	color: beige;
 }
 
 body.dark-mode .settings button {
