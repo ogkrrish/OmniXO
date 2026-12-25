@@ -42,6 +42,10 @@ let gameOver = false;
 // fetched cells
 const cellElements = document.querySelectorAll("[data-cell]");
 
+// fetch toggles
+let soundON = true;
+const soundToggle = document.getElementById("soundToggle");
+
 // initialize board and hovering logic and tell player's turn
 startGame();
 tellTurn();
@@ -77,11 +81,16 @@ function handleClick(e) {
 
 // play required sound effects
 function playSound(sound) {
+	if (!soundON) {
+		return;
+	}
+
 	if (sound == restartSound) {
 		sound.currentTime = 0.07;
 	} else {
 		sound.currentTime = 0;
 	}
+
 	sound.play();
 }
 
@@ -199,8 +208,19 @@ function endGame(draw) {
 	board.classList.remove(circle_class);
 }
 
-// //test
-// // sound volume
+// sound toggle
+soundToggle.addEventListener("click" , () => {
+	soundON= !soundON;
+	if(soundON){
+		soundToggle.textContent = "🔊";
+	}
+	else{
+		soundToggle.textContent = "🔇";
+	}
+})
+
+// test (uncomment this and change accordingly)
+//  sound volume 
 // xPlaceSound.volume = 1;
 // oPlaceSound.volume = 1;
 // winSound.volume = 2;
