@@ -1,3 +1,4 @@
+
 // variable assignment
 const x_class = "x";
 const circle_class = "circle";
@@ -9,6 +10,12 @@ const winningMessageTextElement = document.querySelector("[data-winning-message-
 const winningMessageElement = document.getElementById("winning-message");
 const winningStrikeThru = document.getElementById("winning-strikeThru");
 const turnIndicator = document.getElementById("turnTeller");
+const xPlaceSound = new Audio("sounds/clickX.mp3");
+const oPlaceSound = new Audio("sounds/clickO.mp3");
+const winSound = new Audio("sounds/win.mp3");
+const loseSound = new Audio("sounds/lose.mp3"); // for future
+const drawSound = new Audio("sounds/draw.mp3");
+const restartSound = new Audio("sounds/restart.mp3");
 const winningLineStyles = [
 	{ top: "16.67%", left: "0%", width: "100%", angle: "0deg" }, // top row
 	{ top: "50%", left: "0%", width: "100%", angle: "0deg" }, // middle row
@@ -63,9 +70,22 @@ function handleClick(e) {
 	}
 }
 
+// play required sound effects
+function playSound(sound){
+	sound.currentTime = 0;
+	sound.play();
+}
+
 // placement logic
 function placeMark(cell, currentClass) {
 	cell.classList.add(currentClass);
+
+	if (currentClass === x_class){
+		playSound(xPlaceSound);
+	}
+	else {
+		playSound(oPlaceSound);
+	}
 }
 
 // swapping turns logic
@@ -114,6 +134,7 @@ function startGame() {
 
 // restart logic
 restartButton.addEventListener("click", () => {
+	playSound(restartSound);
 	circleStarter = !circleStarter;
 	startGame();
 });
@@ -149,8 +170,10 @@ function drawWinningLine(index) {
 function endGame(draw) {
 	if (draw) {
 		winningMessageTextElement.innerHTML = "<strong>Draw!</strong>";
+		playSound(drawSound);
 	} else {
 		winningMessageTextElement.innerHTML = `<strong>${circleTurn ? "O's" : "X's"}</strong> Wins!`;
+		playSound(winSound);
 	}
 	setTimeout(() => {
 		winningMessageElement.classList.add("show");
@@ -159,3 +182,12 @@ function endGame(draw) {
       board.classList.remove(x_class);
       board.classList.remove(circle_class);
 }
+
+
+// //test 
+// // sound volume
+// xPlaceSound.volume = 1;
+// oPlaceSound.volume = 1;
+// winSound.volume = 2;
+// drawSound.volume = 0.6;
+// restartSound.volume = 0.5;
