@@ -1,4 +1,3 @@
-
 // variable assignment
 const x_class = "x";
 const circle_class = "circle";
@@ -71,8 +70,13 @@ function handleClick(e) {
 }
 
 // play required sound effects
-function playSound(sound){
-	sound.currentTime = 0;
+function playSound(sound) {
+	if (sound == restartSound){
+		sound.currentTime = 0.05;
+	}
+	else {
+		sound.currentTime = 0;
+	}
 	sound.play();
 }
 
@@ -80,10 +84,9 @@ function playSound(sound){
 function placeMark(cell, currentClass) {
 	cell.classList.add(currentClass);
 
-	if (currentClass === x_class){
+	if (currentClass === x_class) {
 		playSound(xPlaceSound);
-	}
-	else {
+	} else {
 		playSound(oPlaceSound);
 	}
 }
@@ -94,12 +97,11 @@ function swapTurns() {
 	tellTurn();
 }
 
-// turn indicator 
-function tellTurn(){
-	if (circleTurn){
+// turn indicator
+function tellTurn() {
+	if (circleTurn) {
 		turnIndicator.textContent = "O's Turn";
-	}
-	else{
+	} else {
 		turnIndicator.textContent = "X's Turn";
 	}
 }
@@ -162,29 +164,32 @@ function drawWinningLine(index) {
 	winningStrikeThru.style.left = style.left;
 	winningStrikeThru.style.width = style.width;
 
-      winningStrikeThru.style.setProperty("--angle", style.angle);
-      winningStrikeThru.classList.add("show");
+	winningStrikeThru.style.setProperty("--angle", style.angle);
+	winningStrikeThru.classList.add("show");
 }
 
 // termination of game
 function endGame(draw) {
 	if (draw) {
 		winningMessageTextElement.innerHTML = "<strong>Draw!</strong>";
-		playSound(drawSound);
+		setTimeout(() => {
+			playSound(drawSound);
+		}, 100);
 	} else {
 		winningMessageTextElement.innerHTML = `<strong>${circleTurn ? "O's" : "X's"}</strong> Wins!`;
-		playSound(winSound);
+		setTimeout(() => {
+			playSound(winSound);
+		}, 100);
 	}
 	setTimeout(() => {
 		winningMessageElement.classList.add("show");
-	}, 1000);
+	}, 1600);
 	gameOver = true;
-      board.classList.remove(x_class);
-      board.classList.remove(circle_class);
+	board.classList.remove(x_class);
+	board.classList.remove(circle_class);
 }
 
-
-// //test 
+// //test
 // // sound volume
 // xPlaceSound.volume = 1;
 // oPlaceSound.volume = 1;
