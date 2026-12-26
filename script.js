@@ -38,6 +38,7 @@ const winningCombinations = [
 	[2, 4, 6],
 ];
 let gameOver = false;
+let glowTimer;
 
 // fetched cells
 const cellElements = document.querySelectorAll("[data-cell]");
@@ -102,11 +103,9 @@ function playSound(sound) {
 
 	if (sound === restartSound) {
 		sound.currentTime = 0.07;
-	}
-	else if  (sound === illegalSound) {
+	} else if (sound === illegalSound) {
 		sound.currentTime = 0.1;
-	}
-	else {
+	} else {
 		sound.currentTime = 0;
 	}
 
@@ -153,17 +152,24 @@ function setBoardHover() {
 // initializes the board for new match
 function startGame() {
 	gameOver = false;
+
 	winningMessageElement.classList.remove("show");
 	winningStrikeThru.classList.remove("show");
+
 	oTurn = oStarter;
 	tellTurn();
-	grid.classList.add("glow-fade");
-	setTimeout(() => {
-		grid.classList.remove("win-glow");
-		grid.classList.remove("draw-glow");
-		grid.classList.remove("lose-glow"); // for future
-		grid.classList.remove("glow-fade");
-	}, 2000);
+
+	clearTimeout(glowTimer);
+	if (grid.classList.contains("win-glow") || grid.classList.contains("draw-glow") || grid.classList.contains("lose-glow")) {
+		grid.classList.add("glow-fade");
+		glowTimer = setTimeout(() => {
+			grid.classList.remove("win-glow");
+			grid.classList.remove("draw-glow");
+			grid.classList.remove("lose-glow"); // for future
+			grid.classList.remove("glow-fade");
+		}, 2000);
+	}
+
 	cellElements.forEach((cell) => {
 		cell.classList.remove(xClass);
 		cell.classList.remove(oClass);
@@ -171,6 +177,7 @@ function startGame() {
 		cell.removeEventListener("click", handleClick);
 		cell.addEventListener("click", handleClick);
 	});
+
 	setBoardHover();
 }
 
@@ -210,6 +217,9 @@ function drawWinningLine(index) {
 
 // termination of game
 function endGame(draw) {
+	clearTimeout(glowTimer);
+	grid.classList.remove("glow-fade");
+
 	if (draw) {
 		winningMessageTextElement.innerHTML = "<strong>Draw!</strong>";
 		grid.classList.add("draw-glow");
@@ -223,9 +233,11 @@ function endGame(draw) {
 			playSound(winSound);
 		}, 100);
 	}
+
 	setTimeout(() => {
 		winningMessageElement.classList.add("show");
 	}, 2000);
+
 	gameOver = true;
 	board.classList.remove(xClass);
 	board.classList.remove(oClass);
