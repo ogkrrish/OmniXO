@@ -49,7 +49,39 @@ this bloody strikeThru and its animation made my brain fry, so please enjoy it a
 it detects draws (ties). 
 
 - sacred aesthetics:  
-beige colored bg, so your eyes don't hurt when you keep playing.
+beige colored bg in light mode, and slategray in dark mode, so your eyes don't hurt when you keep playing.
+
+- turn indicator:  
+displays if its X's turn or O's Turn
+
+- sound effects:  
+added sfx for:
+  - O's & X's placement
+  - win
+  - draw
+  - lose
+  - restart
+  - illegal move on pre-occupied cells.
+  - and [more](sounds/)  
+
+- sound toggle:  
+added mute and unmute toggle at the top-right corner.
+
+- dark/light mode toggle:  
+added light and dark mode with its toggle.
+
+- ambient winning and draw glow (my fav):  
+it displays a breathing pulse-like glow effects on win, draw, or lose.
+
+- better animations:  
+all animations are improved, especially ambient lighting and cell highlighting, so they are limited and don't end or start abruptly.  
+also, added fading animations, so the page feels smooth.
+
+- mobile-friendly:  
+has customised CSS design for mobile users.
+
+- local storage integration in settings:
+it can fetch the previously saved or used settings (toggle for now), and use it consistently after restart.
 
 <br>
 
@@ -75,12 +107,12 @@ cd OmniXO
 
 ---
 # stuff i'll add later updates:
-1. turn indicator
-2. scoreboard for friendly matches
+~~1. turn indicator~~  
+2. scoreboard for friendly matches  
 3. player names and tournaments  
 4. **ANOTHER MODES:  
-like 1v1 online, 1vBot, 4x4, 5x5 and the *ULTIMATE Tic-Tac-Toe***
-5. themes and dark mode
+like 1v1 online, 1vBot, 4x4, 5x5 and the *ULTIMATE Tic-Tac-Toe***  
+5. themes and ~~dark mode~~  
 6. and much more
 <br><br>
 
@@ -103,6 +135,7 @@ umm, is that me? (. ❛ ᴗ ❛.)
 
 ---
 
-> **PS: resource for animations:**  
+> **PS: resource used:**  
 > https://www.w3schools.com/css/css3_animations.asp  
 >  https://www.youtube.com/watch?v=NLZnWWIw58w
+> https://pixabay.com/sound-effects/
