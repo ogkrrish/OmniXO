@@ -14,7 +14,14 @@ check it out: <a href="https://ogkrrish.github.io/OmniXO/">here</a>
 | 1. Play | 2. Win | 3. Restart |
 | :---: | :---: | :---: |
 | ![Start](images/img1.png) | ![Mid-Game](images/img2.png) | ![Win](images/img3.png) |
+
+|  Light mode | 2. Dark mode |
+| :---: | :---: |
+|![Win](images/l-win.png)|![Draw](images/d-draw.png)|
+
 <br>
+
+---
 
 # Languages used:
 
