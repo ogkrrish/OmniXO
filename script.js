@@ -39,6 +39,7 @@ const winningCombinations = [
 ];
 let gameOver = false;
 let glowTimer;
+let messageTimer;
 
 // fetched cells
 const cellElements = document.querySelectorAll("[data-cell]");
@@ -152,7 +153,7 @@ function setBoardHover() {
 // initializes the board for new match
 function startGame() {
 	gameOver = false;
-
+	clearTimeout(messageTimer);
 	winningMessageElement.classList.remove("show");
 	winningStrikeThru.classList.remove("show");
 
@@ -168,6 +169,8 @@ function startGame() {
 			grid.classList.remove("lose-glow"); // for future
 			grid.classList.remove("glow-fade");
 		}, 2000);
+	} else {
+		grid.classList.remove("glow-fade");
 	}
 
 	cellElements.forEach((cell) => {
@@ -234,7 +237,7 @@ function endGame(draw) {
 		}, 100);
 	}
 
-	setTimeout(() => {
+	messageTimer = setTimeout(() => {
 		winningMessageElement.classList.add("show");
 	}, 2000);
 
