@@ -109,7 +109,7 @@ header {
 }
 
 .grid.glow-fade::before {
-	animation: ambientFadeOut 1.5s ease forwards;
+	animation: ambientFadeOut 2s ease forwards;
 }
 
 @keyframes ambientPulse {
