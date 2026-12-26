@@ -66,11 +66,11 @@ startGame();
 tellTurn();
 
 // main logic body
-function handleClick(e) {
+function handleClick(event) {
 	if (gameOver) {
 		return;
 	}
-	const cell = e.target;
+	const cell = event.target;
 	if (cell.classList.contains(xClass) || cell.classList.contains(oClass)) {
 		playSound(illegalSound);
 		return;
@@ -100,10 +100,10 @@ function playSound(sound) {
 		return;
 	}
 
-	if (sound == restartSound) {
+	if (sound === restartSound) {
 		sound.currentTime = 0.07;
 	}
-	else if  (sound == illegalSound) {
+	else if  (sound === illegalSound) {
 		sound.currentTime = 0.1;
 	}
 	else {
