@@ -228,7 +228,8 @@ function endGame(draw) {
 }
 
 // sound toggle
-soundToggle.addEventListener("click", () => {
+soundToggle.addEventListener("click", (event) => {
+	event.stopPropagation();
 	soundON = !soundON;
 	localStorage.setItem("soundON", soundON);
 	if (soundON) {
@@ -239,7 +240,8 @@ soundToggle.addEventListener("click", () => {
 });
 
 // theme toggle
-themeToggle.addEventListener("click", () => {
+themeToggle.addEventListener("click", (event) => {
+	event.stopPropagation();
 	document.body.classList.toggle("dark-mode");
 	localStorage.setItem("darkMode", darkMode);
 
