@@ -412,13 +412,17 @@ body.dark-mode .cell {
 }
 
 body.dark-mode .board.x .cell:not(.x):not(.o):hover::before,
-body.dark-mode .board.x .cell:not(.x):not(.o):hover::after,
-body.dark-mode .board.o .cell:not(.x):not(.o):hover::before {
+body.dark-mode .board.x .cell:not(.x):not(.o):hover::after {
 	background-color: wheat;
 }
 
+body.dark-mode .board.o .cell:not(.x):not(.o):hover::before{
+	background-color: transparent;
+	border-color: wheat;
+}
+
 body.dark-mode .board.o .cell:not(.x):not(.o):hover::after {
-	background-color: darkslategray;
+	background-color: wheat;
 }
 
 body.dark-mode .turnTeller {
