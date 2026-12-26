@@ -146,7 +146,7 @@ header {
 .title .accent {
 	color: red;
 }
-.grid
+
 /* the smaller title, its sidekick */
 .subtitle {
 	margin: 6px 0 0;
@@ -171,7 +171,7 @@ header {
 	padding: 8px 20px;
 	font-size: 2.5rem;
 	font-weight: bold;
-	color: black;
+	color: darkslategrey;
 }
 
 /* individual square cells */
@@ -447,4 +447,8 @@ body.dark-mode .settings button {
 	background-color: slategray;
 	color: beige;
 	border-color: wheat;
+}
+
+body.dark-mode .settings button:hover {
+	background-color: darkslateblue;
 }
