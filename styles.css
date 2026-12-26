@@ -260,32 +260,24 @@ header {
 
 /* created O */
 
-.cell.o::before,
-.cell.o::after {
+.cell.o::before {
 	content: "";
 	position: absolute;
+	width: calc(var(--mark-size) * 0.85);
+	height: calc(var(--mark-size) * 0.85);
+	border: calc(var(--mark-size) * 0.13) solid black;
 	border-radius: 50%;
-	animation: drawo 0.2s ease-out both;
+	animation: drawO 0.2s ease-out both;
 }
-@keyframes drawo {
+
+
+@keyframes drawO {
 	from {
 		transform: scale(0);
 	}
 	to {
 		transform: scale(1);
 	}
-}
-
-.cell.o::before {
-	width: var(--mark-size);
-	height: var(--mark-size);
-	background-color: black;
-}
-
-.cell.o::after {
-	width: calc(var(--mark-size) * 0.7);
-	height: calc(var(--mark-size) * 0.7);
-	background-color: transparent;
 }
 
 /* hover effects for X */
@@ -308,24 +300,13 @@ header {
 }
 
 /* hover effects for O */
-
-.board.o .cell:not(.x):not(.o):hover::before,
-.board.o .cell:not(.x):not(.o):hover::after {
+.board.o .cell:not(.x):not(.o):hover::before {
 	content: "";
 	position: absolute;
+	width: calc(var(--mark-size) * 0.85);
+	height: calc(var(--mark-size) * 0.85);
+	border: calc(var(--mark-size) * 0.13) solid lightgray;
 	border-radius: 50%;
-}
-
-.board.o .cell:not(.x):not(.o):hover::before {
-	width: var(--mark-size);
-	height: var(--mark-size);
-	background-color: lightgray;
-}
-
-.board.o .cell:not(.x):not(.o):hover::after {
-	width: calc(var(--mark-size) * 0.7);
-	height: calc(var(--mark-size) * 0.7);
-	background-color: beige;
 }
 
 /* message */
@@ -417,13 +398,14 @@ body.dark-mode {
 }
 
 body.dark-mode .cell.x::before,
-body.dark-mode .cell.x::after,
-body.dark-mode .cell.o::before {
+body.dark-mode .cell.x::after {
 	background-color: sandybrown;
 }
-body.dark-mode .cell.o::after {
-	background-color: darkslategray;
+
+body.dark-mode .cell.o::before {
+	border-color: sandybrown;
 }
+
 
 body.dark-mode .cell {
 	border-color: white;
