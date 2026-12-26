@@ -59,7 +59,7 @@ it detects draws (ties).
 beige colored bg in light mode, and slategray in dark mode, so your eyes don't hurt when you keep playing.
 
 - turn indicator:  
-displays if its X's turn or O's Turn
+displays if its X's turn or O's turn.
 
 - sound effects:  
 added sfx for:
