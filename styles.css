@@ -128,12 +128,12 @@ header {
 
 @keyframes ambientFadeOut {
 	from {
-		transform: scale(1.2);
-		opacity: 85;
+		transform: scale(1);
+		opacity: 1;
 	}
 
 	to {
-		transform: scale(1.35);
+		transform: scale(1.5);
 		opacity: 0;
 	}
 }
