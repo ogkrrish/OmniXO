@@ -80,9 +80,10 @@ added light and dark mode with its toggle.
 - ambient winning and draw glow (my fav):  
 it displays a breathing pulse-like glow effects on win, draw, or lose.
 
-- better animations:  
-all animations are improved, especially ambient lighting and cell highlighting, so they are limited and don't end or start abruptly.  
-also, added fading animations, so the page feels smooth.
+- better animations:
+   1. all animations are improved, especially ambient lighting and cell highlighting, so they are limited and don't end or start abruptly.  
+   2. also, added fading animations, so the page feels smooth.
+   3. added smooth switching between the dark and light theme.  
 
 - mobile-friendly:  
 has customised CSS design for mobile users.
