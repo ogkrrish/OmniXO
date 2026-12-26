@@ -79,7 +79,7 @@ header {
 .grid::before {
 	content: "";
 	position: absolute;
-	inset: -25px;
+	inset: -65px;
 	z-index: -1;
 	opacity: 0;
 	filter: blur(55px);
@@ -90,28 +90,27 @@ header {
 }
 
 .grid.win-glow::before {
-	background-color: lightgreen;
+	--glow-color: lightgreen;
 }
 
 .grid.draw-glow::before {
-	background-color: orange;
+	--glow-color: orange;
 }
 
 .grid.lose-glow::before {
 	/* for future */
-	background-color: red;
+	--glow-color: red;
 }
 
 .grid.win-glow::before,
 .grid.draw-glow::before,
 .grid.lose-glow::before {
 	opacity: 0.8;
-	animation: ambientPulse 1.5s ease-in-out infinite;
+	animation: ambientPulse 2s ease-in-out infinite;
 }
 
 .grid.glow-fade::before {
-	opacity: 0;
-	animation: none;
+	animation: ambientFadeOut 1.5s ease forwards;
 }
 
 @keyframes ambientPulse {
@@ -122,8 +121,20 @@ header {
 	}
 
 	50% {
-		transform: scale(1.2);
+		transform: scale(1.5);
 		opacity: 0.85;
+	}
+}
+
+@keyframes ambientFadeOut {
+	from {
+		transform: scale(1.2);
+		opacity: 85;
+	}
+
+	to {
+		transform: scale(1.35);
+		opacity: 0;
 	}
 }
 
@@ -136,6 +147,7 @@ header {
 .title .accent {
 	color: red;
 }
+.grid
 /* the smaller title, its sidekick */
 .subtitle {
 	margin: 6px 0 0;
