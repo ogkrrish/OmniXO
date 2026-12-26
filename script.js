@@ -1,8 +1,8 @@
 // variable assignment
-const x_class = "x";
-const circle_class = "circle";
-let circleTurn = false;
-let circleStarter = false;
+const xClass = "x";
+const oClass = "o";
+let oTurn = false;
+let oStarter = false;
 const board = document.getElementById("board");
 const grid = document.querySelector(".grid");
 const restartButton = document.getElementById("restartButton");
@@ -71,11 +71,11 @@ function handleClick(e) {
 		return;
 	}
 	const cell = e.target;
-	if (cell.classList.contains(x_class) || cell.classList.contains(circle_class)) {
+	if (cell.classList.contains(xClass) || cell.classList.contains(oClass)) {
 		playSound(illegalSound);
 		return;
 	}
-	const currentClass = circleTurn ? circle_class : x_class;
+	const currentClass = oTurn ? oClass : xClass;
 
 	placeMark(cell, currentClass);
 
@@ -113,7 +113,7 @@ function playSound(sound) {
 function placeMark(cell, currentClass) {
 	cell.classList.add(currentClass);
 
-	if (currentClass === x_class) {
+	if (currentClass === xClass) {
 		playSound(xPlaceSound);
 	} else {
 		playSound(oPlaceSound);
@@ -122,13 +122,13 @@ function placeMark(cell, currentClass) {
 
 // swapping turns logic
 function swapTurns() {
-	circleTurn = !circleTurn;
+	oTurn = !oTurn;
 	tellTurn();
 }
 
 // turn indicator
 function tellTurn() {
-	if (circleTurn) {
+	if (oTurn) {
 		turnIndicator.textContent = "O's Turn";
 	} else {
 		turnIndicator.textContent = "X's Turn";
@@ -137,12 +137,12 @@ function tellTurn() {
 
 // hovering logic
 function setBoardHover() {
-	board.classList.remove(x_class);
-	board.classList.remove(circle_class);
-	if (circleTurn) {
-		board.classList.add(circle_class);
+	board.classList.remove(xClass);
+	board.classList.remove(oClass);
+	if (oTurn) {
+		board.classList.add(oClass);
 	} else {
-		board.classList.add(x_class);
+		board.classList.add(xClass);
 	}
 }
 
@@ -151,7 +151,7 @@ function startGame() {
 	gameOver = false;
 	winningMessageElement.classList.remove("show");
 	winningStrikeThru.classList.remove("show");
-	circleTurn = circleStarter;
+	oTurn = oStarter;
 	tellTurn();
 	grid.classList.add("glow-fade");
 	setTimeout(() => {
@@ -161,8 +161,8 @@ function startGame() {
 		grid.classList.remove("glow-fade");
 	}, 2000);
 	cellElements.forEach((cell) => {
-		cell.classList.remove(x_class);
-		cell.classList.remove(circle_class);
+		cell.classList.remove(xClass);
+		cell.classList.remove(oClass);
 		cell.classList.remove("winning");
 		cell.removeEventListener("click", handleClick);
 		cell.addEventListener("click", handleClick);
@@ -173,7 +173,7 @@ function startGame() {
 // restart logic
 restartButton.addEventListener("click", () => {
 	playSound(restartSound);
-	circleStarter = !circleStarter;
+	oStarter = !oStarter;
 	startGame();
 });
 
@@ -189,7 +189,7 @@ function checkWin(currentClass) {
 // draw (tie) logic
 function isDraw() {
 	return [...cellElements].every((cell) => {
-		return cell.classList.contains(x_class) || cell.classList.contains(circle_class);
+		return cell.classList.contains(xClass) || cell.classList.contains(oClass);
 	});
 }
 
@@ -213,7 +213,7 @@ function endGame(draw) {
 			playSound(drawSound);
 		}, 100);
 	} else {
-		winningMessageTextElement.innerHTML = `<strong>${circleTurn ? "O's" : "X's"}</strong> Wins!`;
+		winningMessageTextElement.innerHTML = `<strong>${oTurn ? "O's" : "X's"}</strong> Wins!`;
 		grid.classList.add("win-glow");
 		setTimeout(() => {
 			playSound(winSound);
@@ -223,8 +223,8 @@ function endGame(draw) {
 		winningMessageElement.classList.add("show");
 	}, 2000);
 	gameOver = true;
-	board.classList.remove(x_class);
-	board.classList.remove(circle_class);
+	board.classList.remove(xClass);
+	board.classList.remove(oClass);
 }
 
 // sound toggle

@@ -188,7 +188,7 @@ header {
 
 /* for preoccupied cells */
 .cell.x,
-.cell.circle {
+.cell.o {
 	cursor: not-allowed;
 }
 
@@ -260,14 +260,14 @@ header {
 
 /* created O */
 
-.cell.circle::before,
-.cell.circle::after {
+.cell.o::before,
+.cell.o::after {
 	content: "";
 	position: absolute;
 	border-radius: 50%;
-	animation: drawCircle 0.2s ease-out both;
+	animation: drawo 0.2s ease-out both;
 }
-@keyframes drawCircle {
+@keyframes drawo {
 	from {
 		transform: scale(0);
 	}
@@ -276,13 +276,13 @@ header {
 	}
 }
 
-.cell.circle::before {
+.cell.o::before {
 	width: var(--mark-size);
 	height: var(--mark-size);
 	background-color: black;
 }
 
-.cell.circle::after {
+.cell.o::after {
 	width: calc(var(--mark-size) * 0.7);
 	height: calc(var(--mark-size) * 0.7);
 	background-color: transparent;
@@ -290,8 +290,8 @@ header {
 
 /* hover effects for X */
 
-.board.x .cell:not(.x):not(.circle):hover::before,
-.board.x .cell:not(.x):not(.circle):hover::after {
+.board.x .cell:not(.x):not(.o):hover::before,
+.board.x .cell:not(.x):not(.o):hover::after {
 	content: "";
 	position: absolute;
 	width: calc(var(--mark-size) * 0.15);
@@ -299,30 +299,30 @@ header {
 	background-color: lightgray;
 }
 
-.board.x .cell:not(.x):not(.circle):hover::before {
+.board.x .cell:not(.x):not(.o):hover::before {
 	transform: rotate(45deg);
 }
 
-.board.x .cell:not(.x):not(.circle):hover::after {
+.board.x .cell:not(.x):not(.o):hover::after {
 	transform: rotate(-45deg);
 }
 
 /* hover effects for O */
 
-.board.circle .cell:not(.x):not(.circle):hover::before,
-.board.circle .cell:not(.x):not(.circle):hover::after {
+.board.o .cell:not(.x):not(.o):hover::before,
+.board.o .cell:not(.x):not(.o):hover::after {
 	content: "";
 	position: absolute;
 	border-radius: 50%;
 }
 
-.board.circle .cell:not(.x):not(.circle):hover::before {
+.board.o .cell:not(.x):not(.o):hover::before {
 	width: var(--mark-size);
 	height: var(--mark-size);
 	background-color: lightgray;
 }
 
-.board.circle .cell:not(.x):not(.circle):hover::after {
+.board.o .cell:not(.x):not(.o):hover::after {
 	width: calc(var(--mark-size) * 0.7);
 	height: calc(var(--mark-size) * 0.7);
 	background-color: beige;
@@ -418,10 +418,10 @@ body.dark-mode {
 
 body.dark-mode .cell.x::before,
 body.dark-mode .cell.x::after,
-body.dark-mode .cell.circle::before {
+body.dark-mode .cell.o::before {
 	background-color: sandybrown;
 }
-body.dark-mode .cell.circle::after {
+body.dark-mode .cell.o::after {
 	background-color: darkslategray;
 }
 
@@ -429,13 +429,13 @@ body.dark-mode .cell {
 	border-color: white;
 }
 
-body.dark-mode .board.x .cell:not(.x):not(.circle):hover::before,
-body.dark-mode .board.x .cell:not(.x):not(.circle):hover::after,
-body.dark-mode .board.circle .cell:not(.x):not(.circle):hover::before {
+body.dark-mode .board.x .cell:not(.x):not(.o):hover::before,
+body.dark-mode .board.x .cell:not(.x):not(.o):hover::after,
+body.dark-mode .board.o .cell:not(.x):not(.o):hover::before {
 	background-color: wheat;
 }
 
-body.dark-mode .board.circle .cell:not(.x):not(.circle):hover::after {
+body.dark-mode .board.o .cell:not(.x):not(.o):hover::after {
 	background-color: darkslategray;
 }
 
