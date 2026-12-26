@@ -88,7 +88,7 @@ it displays a breathing pulse-like glow effects on win, draw, or lose.
 - mobile-friendly:  
 has customised CSS design for mobile users.
 
-- local storage integration in settings:
+- local storage integration in settings:  
 it can fetch the previously saved or used settings (toggle for now), and use it consistently after restart.
 
 <br>
