@@ -86,7 +86,7 @@ like 1v1 online, 1vBot, 4x4, 5x5 and the *ULTIMATE Tic-Tac-Toe***
 
 ---
 # AI usage delclaration:
-i have used AI in this project to help me with debugging and fixing logics that were going constantly in the wrong direction.
+i have used AI in this project to help me with debugging and fixing logics that were going constantly in the wrong direction, and to make the website more mobile-friendly.
 
 i have also used AI to learn and refine CSS animations in this project, strike-thru animations and ambient lighting specifically.
 
