@@ -43,7 +43,7 @@ let gameOver = false;
 const cellElements = document.querySelectorAll("[data-cell]");
 
 // fetch toggles from user or from local storage
-let soundON = localStorage.getItem("soundOn") !== "false";
+let soundON = localStorage.getItem("soundON") !== "false";
 let darkMode = localStorage.getItem("darkMode") === "true";
 const soundToggle = document.getElementById("soundToggle");
 const themeToggle = document.getElementById("themeToggle");
@@ -102,7 +102,11 @@ function playSound(sound) {
 
 	if (sound == restartSound) {
 		sound.currentTime = 0.07;
-	} else {
+	}
+	else if  (sound == illegalSound) {
+		sound.currentTime = 0.1;
+	}
+	else {
 		sound.currentTime = 0;
 	}
 
@@ -242,10 +246,11 @@ soundToggle.addEventListener("click", (event) => {
 // theme toggle
 themeToggle.addEventListener("click", (event) => {
 	event.stopPropagation();
+	darkMode = !darkMode;
 	document.body.classList.toggle("dark-mode");
 	localStorage.setItem("darkMode", darkMode);
 
-	if (document.body.classList.contains("dark-mode")) {
+	if (darkMode) {
 		themeToggle.textContent = "☀️";
 	} else {
 		themeToggle.textContent = "🌙";
